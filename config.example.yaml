@@ -1,0 +1,43 @@
+# ========== 企业微信 ==========
+wecom:
+  corp_id: "ww1234567890abcdef"        # 企业 ID：管理后台 -> 我的企业 -> 企业信息
+  agent_id: 1000002                     # 自建应用的 AgentId
+  secret: "your-app-secret"             # 自建应用的 Secret
+  token: "your-callback-token"          # 应用「接收消息」页面设置的 Token
+  encoding_aes_key: "43-chars-encoding-aes-key-xxxxxxxxxxxxxxx"  # 同页面的 EncodingAESKey（43 位）
+  # 可选：群机器人 webhook，发版结果会同步推送到群；不需要就留空
+  robot_webhook: ""
+  # robot_webhook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx"
+
+# ========== Jenkins ==========
+jenkins:
+  url: "https://jenkins.example.com"
+  user: "deploy-bot"                    # Jenkins 用户名
+  api_token: "your-jenkins-api-token"   # 用户设置 -> API Token 生成
+  queue_timeout: 300                    # 等待出队超时（秒）
+  build_timeout: 1800                   # 等待构建完成超时（秒）
+
+# ========== 项目映射：聊天里的项目名 -> Jenkins job ==========
+projects:
+  - name: "订单服务"
+    job: "order-service"                # 支持文件夹：如 "backend/order-service"
+    branch_param: "BRANCH"              # 分支参数名；无参构建则设为 ""
+    default_branch: "master"
+    desc: "订单核心服务"
+    params:                             # 其他固定构建参数（可选）
+      ENV: "prod"
+  - name: "web"
+    job: "frontend/web-portal"
+    branch_param: "GIT_BRANCH"
+    default_branch: "main"
+
+# 允许发版的企业微信 userid；为空数组表示所有人可发
+allowed_users: []
+# allowed_users: ["zhangsan", "lisi"]
+
+# 发版是否需要回复「确认」二次确认
+require_confirm: true
+confirm_ttl: 120                        # 确认有效期（秒）
+
+listen_host: "0.0.0.0"
+listen_port: 8000
